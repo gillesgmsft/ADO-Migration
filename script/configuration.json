@@ -1,0 +1,46 @@
+{
+  "Serilog": {
+    "MinimumLevel": "Information"
+  },
+  "MigrationTools": {
+    "Version": "16.0",
+    "Endpoints": {
+      "Source": {
+        "EndpointType": "TfsTeamProjectEndpoint",
+        "Collection": "",
+        "Project": "",
+        "Authentication": {
+          "AuthenticationMode": "AccessToken"
+        }
+      },
+      "Target": {
+        "EndpointType": "TfsTeamProjectEndpoint",
+        "Collection": "",
+        "Project": "",
+        "Authentication": {
+          "AuthenticationMode": "AccessToken"
+        },
+        "ReflectedWorkItemIdField": "Custom.ReflectedWorkItemId"
+      }
+    },
+    "CommonTools": {
+      "WorkItemTypeMappingTool": {
+        "Enabled": false,
+        "Mappings": {}
+      },
+      "FieldMappingTool": {
+        "Enabled": false,
+        "FieldMaps": []
+      }
+    },
+    "Processors": [
+      {
+        "ProcessorType": "TfsWorkItemMigrationProcessor",
+        "Enabled": true,
+        "SourceName": "Source",
+        "TargetName": "Target",
+        "WIQLQuery": "SELECT [System.Id] FROM WorkItems WHERE [System.TeamProject] = @TeamProject"
+      }
+    ]
+  }
+}
